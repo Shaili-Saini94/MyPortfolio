@@ -39,7 +39,7 @@ export const projects: Project[] = [
     status: "100K+ downloads",
     tone: "mint",
     art: "inclusion",
-    artAlt: "Two phones showing a student screening question and a list of students with their teacher",
+    artAlt: "A hand writing in a notebook on a desk",
     summary: "Helps teachers identify learning difficulties through guided student screening.",
     overview:
       "An inclusive-education app for teachers. I build the screening workflows that help them, and special educators, recognise learning difficulties in their students.",
@@ -61,7 +61,7 @@ export const projects: Project[] = [
     period: "Nov 2026 – Dec 2026",
     tone: "sky",
     art: "school",
-    artAlt: "A laptop showing a dashboard of schools",
+    artAlt: "A classroom with wooden benches and a blackboard",
     summary: "An admin dashboard for the web, written in the same Kotlin and Compose I use on Android.",
     overview:
       "A school administration web app in Compose Multiplatform. Staff can add, edit, view and delete school records from one dashboard, and the interface is Compose code shared with the web.",
@@ -83,7 +83,7 @@ export const projects: Project[] = [
     status: "About 2x faster",
     tone: "peach",
     art: "plugin",
-    artAlt: "A laptop showing generated Kotlin theme code beside a design",
+    artAlt: "A fan of colour swatches",
     summary: "Reads a Figma design and generates the themes, resources and strings an Android app needs.",
     overview:
       "An AI-enabled developer tool that lives inside Android Studio. It uses Gemini and the Model Context Protocol to turn Figma designs into project setup code, so the team starts from consistent foundations.",
@@ -104,7 +104,7 @@ export const projects: Project[] = [
     status: "Experimental",
     tone: "butter",
     art: "ai",
-    artAlt: "A laptop showing a model-training notebook and an AI assistant",
+    artAlt: "A close-up of a circuit board",
     summary: "LLM prototypes with Gemini, and a TFLite model trained in Google Colab.",
     overview:
       "Experimental work on AI-powered features. I prototyped with Gemini, explored ChatGPT and Claude, and took a TensorFlow Lite model from a public dataset to a working app.",
@@ -128,7 +128,7 @@ export const projects: Project[] = [
     status: "Learning project",
     tone: "lilac",
     art: "backend",
-    artAlt: "A laptop showing Ktor routes, a JSON response and a database table",
+    artAlt: "A row of server drives with green lights",
     summary: "A Kotlin backend I built to learn the server side of the apps I've shipped for years.",
     overview:
       "A learning project that takes Kotlin to the server. I built it to understand REST API development, database integration and backend architecture from the inside.",
@@ -150,7 +150,7 @@ export const projects: Project[] = [
     status: "1M+ downloads, 4.1 rating",
     tone: "coral",
     art: "scholar",
-    artAlt: "Two phones showing a maths quiz and a scholarship balance with learning gaps",
+    artAlt: "An open book on a stack of books",
     summary: "Students earn and use micro-scholarships, and parents see where learning gaps are.",
     overview:
       "The most-downloaded app I've worked on. I developed Kotlin features that let students and parents use scholarship funds and view insights into learning gaps.",
@@ -173,7 +173,7 @@ export const projects: Project[] = [
     status: "10K+ downloads",
     tone: "sky",
     art: "assessment",
-    artAlt: "Two phones showing learning progress and reading settings",
+    artAlt: "A hand filling in an exam answer sheet",
     summary: "Quizzes, analytics and personalized feedback for school students.",
     overview:
       "An assessment app for K–12 students. It pairs curriculum-aligned quizzes with analytics, so learners can see their progress and get feedback made for them.",
@@ -196,7 +196,7 @@ export const projects: Project[] = [
     period: "Nov 2022 – Mar 2023",
     tone: "lilac",
     art: "travel",
-    artAlt: "Two phones showing flight results and a hotel booking",
+    artAlt: "An aeroplane wing above the clouds",
     summary: "Flight and hotel booking with real-time listings and payments.",
     overview:
       "A travel app for booking flights and hotels, with listings that update in real time.",
@@ -218,7 +218,7 @@ export const projects: Project[] = [
     status: "100K+ downloads",
     tone: "mint",
     art: "charge",
-    artAlt: "Two phones showing a map of power bank stations and a QR scanner",
+    artAlt: "A power bank with a blue charging cable",
     summary: "Find a station, scan a QR code, pick up a power bank and return it at any station.",
     overview:
       "A power bank rental platform built on a network of internet-connected vending stations. Users can pick up a power bank at one station and return it at another.",
@@ -240,7 +240,7 @@ export const projects: Project[] = [
     period: "Jul 2022 – Oct 2022",
     tone: "peach",
     art: "recovery",
-    artAlt: "Two phones showing a support chat and a recovery calendar",
+    artAlt: "Friends joining hands in the middle",
     summary: "Live chat, community support and recovery tracking for people in recovery.",
     overview:
       "An app that supports people recovering from addiction, with live conversation, a community and a way to track progress.",
@@ -261,7 +261,7 @@ export const projects: Project[] = [
     period: "Mar 2022 – Sep 2022",
     tone: "butter",
     art: "nft",
-    artAlt: "Two phones showing digital art for sale and a crypto wallet",
+    artAlt: "Visitors looking at colourful art in a gallery",
     summary: "Digital-asset trading with a multi-currency crypto wallet.",
     overview:
       "A marketplace for buying and selling digital assets, with a built-in cryptocurrency wallet.",
@@ -282,7 +282,7 @@ export const projects: Project[] = [
     period: "Dec 2021 – Feb 2022",
     tone: "sky",
     art: "jobs",
-    artAlt: "Two phones showing nearby jobs and a form to post one",
+    artAlt: "A busy warehouse with shelves of boxes",
     summary: "Connects workers and employers for hourly, daily and weekly jobs.",
     overview:
       "A two-sided job app. Employees search for work, and employers post jobs on an hourly, daily or weekly basis.",
@@ -304,7 +304,7 @@ export const projects: Project[] = [
     period: "Sep 2020 – Dec 2021",
     tone: "coral",
     art: "quality",
-    artAlt: "Two phones showing a device test checklist and a microphone test",
+    artAlt: "Gloved hands repairing a phone",
     summary: "Tests a phone’s hardware, from camera and mic to charging port, before resale.",
     overview:
       "An enterprise app that checks the quality of mobile devices before they are deployed or resold.",
@@ -327,7 +327,7 @@ export const projects: Project[] = [
     period: "Mar 2020 – Sep 2020",
     tone: "mint",
     art: "clinic",
-    artAlt: "Two phones showing a list of doctors and appointment times",
+    artAlt: "A doctor in a white coat holding a stethoscope",
     summary: "Appointment booking for clinics and hospitals, architected from scratch.",
     overview:
       "An app for booking appointments at clinics and hospitals. I architected it from scratch.",
@@ -348,7 +348,7 @@ export const projects: Project[] = [
     period: "Oct 2019 – Feb 2020",
     tone: "sky",
     art: "milk",
-    artAlt: "Two phones showing dairy products and a delivery schedule",
+    artAlt: "A bottle and a glass of milk",
     summary: "Dairy ordering with a cart, payments and scheduled delivery.",
     overview:
       "An e-commerce app for ordering dairy products and scheduling their delivery.",
@@ -369,7 +369,7 @@ export const projects: Project[] = [
     period: "Oct 2019 – Feb 2020",
     tone: "peach",
     art: "basket",
-    artAlt: "Two phones showing fresh produce and a shopping basket",
+    artAlt: "A basket of fresh vegetables",
     summary: "Grocery shopping with product listings, a cart and scheduled delivery.",
     overview:
       "An e-commerce app for buying groceries and choosing when they arrive.",
@@ -391,7 +391,7 @@ export const projects: Project[] = [
     status: "50K+ downloads",
     tone: "lilac",
     art: "growth",
-    artAlt: "Two phones showing company figures and a list of investors",
+    artAlt: "A team planning with sticky notes",
     summary: "A growth platform for startup founders and investors.",
     overview:
       "A platform that helps startup founders and investors grow. I improved the existing app.",
@@ -411,7 +411,7 @@ export const projects: Project[] = [
     period: "Apr 2019 – Jul 2019",
     tone: "butter",
     art: "bills",
-    artAlt: "Two phones showing bills to pay and a payment receipt",
+    artAlt: "Hands holding a paper bill",
     summary: "Prepaid and postpaid bill payments in one app.",
     overview:
       "An app for paying prepaid and postpaid bills securely.",
@@ -430,7 +430,7 @@ export const projects: Project[] = [
     period: "Oct 2018 – Apr 2019",
     tone: "mint",
     art: "driver",
-    artAlt: "Two phones showing a map of battery-swap points for an e-rickshaw, in Hindi, and a battery order",
+    artAlt: "A driver in a blue and yellow e-rickshaw",
     summary: "Drivers find a battery-swap point within 5 km, order a battery and pay in the app.",
     overview:
       "A battery-swap app for e-rickshaw drivers. A driver can search for the nearest swapping point within 5 km, order a battery and pay for it, all in Hindi or English. I took it from UI design to deployment.",
@@ -452,7 +452,7 @@ export const projects: Project[] = [
     period: "Apr 2017 – Apr 2018",
     tone: "coral",
     art: "credit",
-    artAlt: "Two phones showing a credit score and a list of accounts",
+    artAlt: "A hand holding a bank card over a payment terminal",
     summary: "Two credit bureau reporting apps for bank employees and customers.",
     overview:
       "Two banking apps for credit bureau reporting, used by bank employees and customers.",

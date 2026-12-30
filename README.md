@@ -1,5 +1,6 @@
-<<<<<<< HEAD
 # Shaili Saini: portfolio
+
+Personal portfolio showcasing Android, KMP, Backend & AI development expertise.
 
 Next.js, TypeScript, Framer Motion and Lucide. Builds to a static site.
 
@@ -28,7 +29,7 @@ All text lives in `data/`. No component needs editing.
 - **GitHub or demo links:** add `github: "https://..."` or `demo: "https://..."` to a project's `links`. The button appears by itself.
 - **Resume:** replace `public/Shaili-Saini-Resume.pdf` and keep the file name.
 - **Colours and fonts:** the tokens at the top of `app/globals.css`.
-- **Project pictures:** `public/projects/`, 1280 x 800 `.webp`. To use a real screenshot, replace the file and keep its name.
+- **Project pictures:** `public/projects/`, 1280 x 800 `.webp`. They are free photos from Unsplash (Unsplash License), with visible names blurred. To use your own, replace the file and keep its name.
 - **Technology logos:** `public/logos/`, matched to names in `data/logos.ts`. They come from the Devicon and Simple Icons libraries and belong to their owners.
 
 ## Before going live
@@ -42,7 +43,3 @@ Copy `.env.example` to `.env.local`, or set the same variables on your host:
 
 **Vercel:** push to GitHub, import the repository, add the variables above, deploy.
 **Any other host:** upload the contents of `/out`.
-=======
-# MyPortfolio
-Personal portfolio showcasing Android, KMP, Backend &amp; AI development expertise.
->>>>>>> origin/main

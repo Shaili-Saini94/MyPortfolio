@@ -42,7 +42,7 @@ export function Projects() {
             ))}
           </AnimatePresence>
         </ul>
-        <p className="projects-note">Device images show illustrative screens with sample data.</p>
+        <p className="projects-note">Photos are illustrative, from Unsplash.</p>
       </div>
       <AnimatePresence>
         {openIndex >= 0 && (

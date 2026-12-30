@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Shaili Saini: portfolio
 
 Next.js, TypeScript, Framer Motion and Lucide. Builds to a static site.
@@ -41,3 +42,7 @@ Copy `.env.example` to `.env.local`, or set the same variables on your host:
 
 **Vercel:** push to GitHub, import the repository, add the variables above, deploy.
 **Any other host:** upload the contents of `/out`.
+=======
+# MyPortfolio
+Personal portfolio showcasing Android, KMP, Backend &amp; AI development expertise.
+>>>>>>> origin/main

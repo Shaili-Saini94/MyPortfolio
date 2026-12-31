@@ -16,10 +16,11 @@ import { WeightName } from "@/components/ui/WeightName";
 /** Keep in step with the "Opening scene" media query in globals.css. */
 const LIVE = "(prefers-reduced-motion: no-preference) and (min-height: 560px)";
 /**
- * Scroll distances as shares of the screen height: the zoom, a pause before the cards move and another after,
+ * Scroll distances as shares of the screen height: the zoom, a rest at the projects before the cards move, a short pause after,
  * then the handover, while "More projects" slides up over the shelf. The .stage height in globals.css adds these up.
  */
 const ZOOM = 1.2;
+const REST = 0.3;
 const PAUSE = 0.12;
 const HANDOVER = 1;
 
@@ -44,7 +45,7 @@ export function Stage() {
     const cards = [...track.children].filter((child) => child.matches("li")) as HTMLElement[];
     const media = window.matchMedia(LIVE);
 
-    let height = 0, zoom = 0, pause = 0, slide = 0, travel = 0;
+    let height = 0, zoom = 0, rest = 0, pause = 0, slide = 0, travel = 0;
     let full = 1, rise = 0, first = 0, step = 1;
     let moveTile = (_: number) => {};
 
@@ -55,8 +56,9 @@ export function Stage() {
       }
       height = view.offsetHeight;
       zoom = height * ZOOM;
+      rest = height * REST;
       pause = height * PAUSE;
-      slide = Math.max(1, stage.offsetHeight - height * (1 + HANDOVER) - zoom - pause * 2);
+      slide = Math.max(1, stage.offsetHeight - height * (1 + HANDOVER) - zoom - rest - pause);
       full = (view.clientWidth / screen.offsetWidth) * 1.003;
       const middle = screen.offsetTop + screen.offsetHeight / 2;
       rise = height / 2 - middle;
@@ -84,7 +86,7 @@ export function Stage() {
       view.toggleAttribute("data-inside", near > 0.9);
       view.toggleAttribute("data-arrived", near === 1);
 
-      const moved = clamp((scrolled - zoom - pause) / slide);
+      const moved = clamp((scrolled - zoom - rest) / slide);
       track.style.transform = `translateX(${-moved * travel}px)`;
       const tile = first + moved * step * (cards.length - 1);
       moveTile(tile);
@@ -97,14 +99,14 @@ export function Stage() {
       });
 
       // Handover: the shelf steps back as the next section covers it.
-      const leaving = clamp((scrolled - zoom - pause * 2 - slide) / (height * HANDOVER));
+      const leaving = clamp((scrolled - zoom - rest - pause - slide) / (height * HANDOVER));
       page.style.setProperty("--leave", leaving.toFixed(3));
     };
 
     jump.current = (card) => {
       if (!media.matches) return;
       const top = window.scrollY + stage.getBoundingClientRect().top;
-      window.scrollTo({ top: top + zoom + pause + (slide * card) / (cards.length - 1) });
+      window.scrollTo({ top: top + zoom + rest + (slide * card) / (cards.length - 1) });
     };
     return onScroll(measure, update);
   }, []);
@@ -113,6 +115,7 @@ export function Stage() {
     <div className="stage" ref={root}>
       <span id="home" className="stage-mark" />
       <span id="projects" className="stage-mark" />
+      <span className="stage-mark stage-stop" data-scroll-stop />
       <div
         className="stage-view"
         onPointerMove={(event) => {

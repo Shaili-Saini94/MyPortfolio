@@ -5,7 +5,13 @@ import { useEffect } from "react";
 /** Mouse-wheel and trackpad speed: 1 is the browser's normal speed, 0.8 is 80%. */
 const SPEED = 0.8;
 /** How quickly the page catches up with the wheel, in milliseconds. */
-const EASE = 80;
+const EASE = 130;
+/**
+ * Scrolling down never runs past an element marked data-scroll-stop: the page comes to rest there,
+ * and the leftover of that same scroll is ignored. The next scroll carries on. In milliseconds:
+ */
+const NEW_SCROLL = 160;
+const LONGEST_HOLD = 1100;
 
 /** True when the wheel is over something that can still scroll by itself, such as a text box or panel. */
 function scrollsInside(target: EventTarget | null, delta: number) {
@@ -23,6 +29,9 @@ export function ScrollSpeed() {
     let position = 0;
     let goal = 0;
     let time = 0;
+    let lastWheel = 0;
+    let holdUntil = 0;
+    const stops = [...document.querySelectorAll("[data-scroll-stop]")];
 
     const stop = () => {
       cancelAnimationFrame(frame);
@@ -48,12 +57,26 @@ export function ScrollSpeed() {
       if (document.querySelector("dialog[open]") || scrollsInside(event.target, event.deltaY)) return;
       event.preventDefault();
 
+      const now = performance.now();
+      const sameScroll = now - lastWheel < NEW_SCROLL;
+      lastWheel = now;
+      if (event.deltaY > 0 && now < holdUntil && (sameScroll || frame)) return;
+      holdUntil = 0;
+
       const unit = event.deltaMode === 1 ? 33 : event.deltaMode === 2 ? window.innerHeight : 1;
       if (!frame) position = goal = window.scrollY;
       const end = document.documentElement.scrollHeight - window.innerHeight;
-      goal = Math.max(0, Math.min(end, goal + event.deltaY * unit * SPEED));
+      let next = Math.max(0, Math.min(end, goal + event.deltaY * unit * SPEED));
+      for (const stop of stops) {
+        const top = Math.round(window.scrollY + stop.getBoundingClientRect().top);
+        if (goal < top - 1 && next > top) {
+          next = top;
+          holdUntil = now + LONGEST_HOLD;
+        }
+      }
+      goal = next;
       if (!frame) {
-        time = performance.now();
+        time = now;
         frame = requestAnimationFrame(step);
       }
     };

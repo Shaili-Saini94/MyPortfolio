@@ -232,8 +232,10 @@ svg { display: block; flex: none; }
 
 /* Live version. Keep the query in step with LIVE in Stage.tsx. */
 @media (prefers-reduced-motion: no-preference) and (min-height: 560px) {
-  /* the screen itself 100 + zoom 120 + two pauses of 12 + handover 100, then one pixel of scroll for each pixel the cards travel */
-  .stage { height: calc(344svh + 6 * min(350px, 80vw) + 5 * 32px + 2 * max(20px, (100vw - 1240px) / 2) - 100vw); }
+  /* the screen itself 100 + zoom 120 + rest 30 + pause 12 + handover 100, then the distance the cards travel */
+  /* The cards move at 80% of the scroll, hence the 1.25 */
+  .stage { height: calc(362svh + 1.25 * (6 * min(350px, 80vw) + 5 * 32px + 2 * max(20px, (100vw - 1240px) / 2) - 100vw)); }
+  .stage-stop { top: 122svh; } /* just after the zoom ends, where the Projects link lands too */
   #home { height: 118svh; }
   #projects { top: calc(122svh + 88px); bottom: 100svh; } /* spans the sideways part, so the menu highlights it */
   .stage-view { --k: 0.32; --floor: 21cqh; container-type: size; position: sticky; top: 0; height: 100svh; padding: 0; overflow: clip; background: #cfe9d8; }

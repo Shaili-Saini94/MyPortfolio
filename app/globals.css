@@ -369,6 +369,9 @@ svg { display: block; flex: none; }
 .stop-photos li { display: flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border-radius: 12px; background: #fff; font-size: 0.92rem; font-weight: 600; }
 .stop-photo { display: block; width: 36px; height: 36px; border-radius: 9px; object-fit: cover; }
 .stop-photos span { display: flex; align-items: center; gap: 8px; }
+/* One icon per app: the Play Store one if there is one, otherwise the small project picture */
+.stop-photos li:has(.app-icon) .stop-photo { display: none; }
+.stop-photos .app-icon { width: 36px; height: 36px; }
 .app-icon { flex: none; border-radius: 24%; background: #fff; box-shadow: 0 0 0 1px rgb(20 48 42 / 0.12); }
 .stop-card { padding: 24px 20px; border-radius: 28px; }
 .stop-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px; }
@@ -403,6 +406,8 @@ svg { display: block; flex: none; }
   .stop-photos li:nth-child(odd) { rotate: -2.5deg; }
   .stop-photos li:nth-child(even) { rotate: 2deg; translate: 0 14px; }
   .stop-photos li:only-child { grid-column: 1 / -1; font-size: 1rem; }
+  .stop-photos li:has(.app-icon) .stop-photo { display: block; }
+  .stop-photos .app-icon { width: 26px; height: 26px; }
   .stop-photo { width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 11px; }
   .stop-photos span { padding: 6px 4px 0; }
   .stop-card { padding: clamp(18px, 3.4vh, 40px) clamp(24px, 3vw, 44px); }

@@ -165,7 +165,7 @@ export function Contact() {
       <div className="wrap contact-grid">
         <div className="contact-copy">
           <Heading id="contact-title" art="chat" line="#ff8a6b" lede="Have a role, a product or a hard Android problem in mind? Fill in the phone, then drag it onto mine or press the button. Your message lands in my inbox.">
-            Let's tap phones
+            Let's connect
           </Heading>
           <p className="email">
             <a href={`mailto:${profile.email}`}>{profile.email}</a>

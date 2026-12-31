@@ -761,11 +761,13 @@ svg { display: block; flex: none; }
 .tap-avatar { --scale: 1.5; display: block; }
 .tap-state { display: flex; align-items: center; gap: 6px; margin-top: 4px; color: #08664a; font-size: 0.92rem; font-weight: 600; line-height: 1.35; }
 .tap-bubble { align-self: stretch; margin-top: 24px; padding: 12px 14px; border-radius: 4px 18px 18px; background: var(--ink); color: #fff; font-size: 0.92rem; line-height: 1.4; text-align: left; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; }
-.tap-card { display: grid; justify-items: center; align-content: center; gap: 8px; min-height: 400px; text-align: center; }
-.tap-card h3 { margin-top: 8px; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; }
-.tap-card p { margin-bottom: 16px; color: var(--soft); }
-.tap-card .button { width: 100%; }
-.tap-swap { min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.starters { display: flex; flex-wrap: wrap; gap: 6px; margin-top: -4px; }
+.starters button { min-height: 36px; padding: 0 12px; border-radius: 18px; background: #e9e2ff; font-size: 0.88rem; font-weight: 500; transition: background 0.25s; }
+.starters button:hover { background: #ffe48c; }
+.contact form[data-missing] :is(input, textarea):invalid { border-color: #c8401c; background: #fff6f2; }
+.form-missing { padding: 10px 14px; border-radius: 12px; background: #ffdccb; color: #7a2309; font-weight: 500; line-height: 1.4; animation: nudge 0.45s; }
+.form-note { color: var(--soft); font-size: 0.92rem; }
+@keyframes nudge { 25% { transform: translateX(-6px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
 .tap-waves { display: grid; grid-auto-flow: column; justify-content: center; align-items: center; gap: 2px; }
 .tap-waves i { width: 20px; height: 64px; border-right: 5px solid var(--green); border-radius: 50%; opacity: calc(0.25 + var(--near) * 0.75); animation: wave 1.8s ease-in-out infinite; }
 .tap-waves i:nth-child(2) { height: 96px; animation-delay: 0.2s; }

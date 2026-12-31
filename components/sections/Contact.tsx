@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, animate, motion, useDragControls, useMotionValue, useReducedMotion } from "framer-motion";
-import { Check, Copy, Download, ExternalLink, GripHorizontal, Nfc, Send } from "lucide-react";
+import { Check, Copy, ExternalLink, GripHorizontal, Nfc, Send } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { profile } from "@/data/profile";
 import { DevMark } from "@/components/art/DevMark";
@@ -15,24 +15,29 @@ const ease = [0.2, 0.8, 0.2, 1] as const;
 /** The phones count as touching within this many pixels. */
 const TOUCH = 12;
 
-const vcard = `data:text/vcard;charset=utf-8,${encodeURIComponent(
-  ["BEGIN:VCARD", "VERSION:3.0", `FN:${profile.name}`, `N:${profile.name.split(" ").reverse().join(";")};;;`, `TITLE:${profile.role}`,
-    `EMAIL:${profile.email}`, `URL:${profile.linkedin}`, `URL:${profile.github}`, "END:VCARD"].join("\r\n"),
-)}`;
+/** Ready-made messages for visitors who don't want to write their own. */
+const starters = [
+  { label: "A job role", text: `Hi ${first}, I have an Android role I'd like to talk to you about.` },
+  { label: "A project", text: `Hi ${first}, I have a project I'd like your help with.` },
+  { label: "Just hello", text: `Hi ${first}, I came across your portfolio and wanted to say hello.` },
+];
+
+/** What the form still needs, by field name. */
+const needs: Record<string, string> = { name: "your name", email: "a valid email", message: "a message" };
 
 type Status = { kind: "idle" | "busy" | "sent" | "drafted" | "failed"; draft?: string; message?: string };
 
 const replies = { idle: "Ready to tap", busy: "Receiving", sent: "Message received", drafted: "Waiting in your email app", failed: "Nothing arrived" };
 
 /**
- * Two phones that work like an NFC tap. Drag yours onto mine: with a message written, it sends;
- * with nothing written, my contact card lands on your screen. The buttons do the same without dragging.
+ * Two phones that work like an NFC tap. Drag yours onto mine, or press the button, and the message is sent.
+ * If something is missing, the phone says what and offers ready-made messages.
  * The phones sit side by side on wide screens and one above the other on small ones.
  */
 export function Contact() {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [copied, setCopied] = useState("");
-  const [card, setCard] = useState(false);
+  const [missing, setMissing] = useState("");
   const [taps, setTaps] = useState(0);
   const [gap, setGap] = useState({ x: 0, y: 0 });
   const stage = useRef<HTMLDivElement>(null);
@@ -81,15 +86,31 @@ export function Contact() {
     if (distance() > TOUCH || touched.current) return;
     touched.current = true;
     setTaps((count) => count + 1);
-    const written = [...new FormData(form.current!).values()].some((value) => String(value).trim());
-    if (!written) setCard(true);
-    else if (form.current!.checkValidity()) deliver();
+    if (status.kind !== "busy" && complete()) deliver();
   }
 
   function onDragEnd() {
-    // Something is written but not enough to send: point out what is missing.
-    if (touched.current && !card && form.current && !form.current.checkValidity()) form.current.reportValidity();
     touched.current = false;
+  }
+
+  function unfilled() {
+    return [...form.current!.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[required]")].filter((field) => !field.checkValidity() || !field.value.trim());
+  }
+
+  /** True when the message can go. Otherwise it says on the phone what is missing. */
+  function complete() {
+    const names = unfilled().map((field) => needs[field.name]);
+    setMissing(names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names.join(""));
+    if (names.length) setStatus({ kind: "idle" });
+    return !names.length;
+  }
+
+  /** Puts a ready-made message in the box. Anything the visitor wrote stays below it. */
+  function start(text: string) {
+    const box = form.current!.elements.namedItem("message") as HTMLTextAreaElement;
+    const own = starters.reduce((value, starter) => value.replace(starter.text, ""), box.value).trim();
+    box.value = own ? `${text}\n\n${own}` : text;
+    if (missing) complete();
   }
 
   async function copy(text: string, what: string) {
@@ -105,6 +126,7 @@ export function Contact() {
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (status.kind === "busy") return;
+    if (!complete()) return unfilled()[0].focus();
     await bump();
     await deliver();
   }
@@ -142,7 +164,7 @@ export function Contact() {
     <section id="contact" className="section contact" aria-labelledby="contact-title">
       <div className="wrap contact-grid">
         <div className="contact-copy">
-          <Heading id="contact-title" art="chat" line="#ff8a6b" lede="Have a role, a product or a hard Android problem in mind? Write it on your phone, then tap it against mine.">
+          <Heading id="contact-title" art="chat" line="#ff8a6b" lede="Have a role, a product or a hard Android problem in mind? Fill in the phone, then drag it onto mine or press the button. Your message lands in my inbox.">
             Let's tap phones
           </Heading>
           <p className="email">
@@ -179,26 +201,23 @@ export function Contact() {
               <GripHorizontal size={20} aria-hidden="true" />Your phone. Drag it to mine
             </div>
             <div className="phone-screen">
-              {card && (
-                <motion.div className="tap-card" initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.45, ease }}>
-                  <span className="tap-avatar" aria-hidden="true"><DevMark /></span>
-                  <h3>{profile.name}</h3>
-                  <p>{profile.role}<br />{profile.location}</p>
-                  <a className="button" href={vcard} download={`${profile.name.replace(" ", "-")}.vcf`}><Download size={18} aria-hidden="true" />Save contact</a>
-                  <button type="button" className="button quiet" onClick={() => setCard(false)}>Write a message</button>
-                </motion.div>
-              )}
-              <form ref={form} onSubmit={submit} hidden={card}>
+              <form ref={form} onSubmit={submit} onInput={() => missing && complete()} noValidate data-missing={missing ? "" : undefined}>
+                <div role="status" className="form-status">
+                  {missing && <p className="form-missing">Please add {missing} first.{missing.includes("a message") && " There are ready-made messages below."}</p>}
+                </div>
                 <label htmlFor="cf-name">Your name<input id="cf-name" name="name" autoComplete="name" required /></label>
                 <label htmlFor="cf-email">Your email<input id="cf-email" name="email" type="email" autoComplete="email" required /></label>
                 <label htmlFor="cf-message">Message<textarea id="cf-message" name="message" rows={4} required /></label>
+                <div className="starters" role="group" aria-label="Ready-made messages">
+                  {starters.map((starter) => <button key={starter.label} type="button" onClick={() => start(starter.text)}>{starter.label}</button>)}
+                </div>
                 <input name="extra" tabIndex={-1} autoComplete="off" hidden aria-hidden="true" />
                 <button className="button" type="submit" disabled={status.kind === "busy"}>
                   <Send size={18} aria-hidden="true" />
                   {status.kind === "busy" ? "Sending message" : "Tap to send"}
                 </button>
-                <button type="button" className="tap-swap" onClick={async () => { await bump(); setCard(true); }}>Or get my contact card</button>
                 <div role="status" className="form-status">
+                  {status.kind === "idle" && !missing && <p className="form-note">Goes straight to my inbox. I'll reply to your email.</p>}
                   {status.kind === "sent" && <p>Message sent. I'll reply to the address you gave.</p>}
                   {status.kind === "drafted" && <p>Your email app should open with this message ready to send. If it didn't, copy the message and email it to {profile.email}.</p>}
                   {status.kind === "failed" && <p>The message didn't go through. Try again, or copy it and email {profile.email}.</p>}
@@ -219,9 +238,9 @@ export function Contact() {
             <div className="phone-screen">
               <span className="tap-avatar"><DevMark /></span>
               <strong>{first}'s phone</strong>
-              <p className="tap-state"><Nfc size={18} />{card ? "Contact card shared" : replies[status.kind]}</p>
+              <p className="tap-state"><Nfc size={18} />{missing ? "Nothing to read yet" : replies[status.kind]}</p>
               <AnimatePresence>
-                {status.message && !card && (
+                {status.message && (
                   <motion.p className="tap-bubble" initial={{ opacity: 0, x: -40, scale: 0.8 }} animate={{ opacity: 1, x: 0, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5, ease }}>
                     {status.message}
                   </motion.p>

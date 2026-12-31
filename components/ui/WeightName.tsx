@@ -3,8 +3,8 @@
 import { useReducedMotion } from "framer-motion";
 import { useEffect, useRef } from "react";
 
-const FAR = 480;
-const NEAR = 900;
+const FAR = 500;
+const NEAR = 700;
 
 /** The name, set in a variable-weight typeface. Letters turn bolder as the cursor gets close. */
 export function WeightName({ name }: { name: string }) {

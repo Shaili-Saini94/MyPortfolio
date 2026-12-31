@@ -5,7 +5,7 @@ export const education = [
     school: "IIIT Bangalore",
     year: "2025",
     tone: "lilac",
-    icon: "graduation",
+    art: "cap",
   },
   {
     title: "Generative AI Foundations Certificate",
@@ -13,7 +13,7 @@ export const education = [
     school: "upGrad",
     year: "2025",
     tone: "butter",
-    icon: "sparkles",
+    art: "chip",
   },
   {
     title: "B.Tech in Computer Science and Engineering",
@@ -21,6 +21,6 @@ export const education = [
     school: "GIET Sonipat",
     year: "2016",
     tone: "mint",
-    icon: "book",
+    art: "medal",
   },
 ];

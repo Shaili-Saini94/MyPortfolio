@@ -1,100 +1,129 @@
 "use client";
 
-import { useMotionValueEvent, useScroll } from "framer-motion";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import { experience } from "@/data/experience";
 import { projects } from "@/data/projects";
+import { clamp, onScroll, smooth } from "@/lib/motion";
 import { Heading } from "@/components/ui/Heading";
-import { TechIcon } from "@/components/ui/TechIcon";
+import { AppIcon } from "@/components/art/AppIcon";
+import { Trail, TrailTile, drawTrail } from "@/components/ui/Trail";
 
 const tones = ["mint", "lilac", "sky", "peach", "butter", "rose"];
 const count = experience.length;
-const WIDE = "(min-width: 861px) and (min-height: 620px)";
+/** Keep in step with the "Career path" media query in globals.css. */
+const WIDE = "(prefers-reduced-motion: no-preference) and (min-width: 1000px) and (min-height: 640px)";
+/** Share of each role's scroll distance that it stays still, to be read. */
+const REST = 0.55;
 
-const photoFor = (app: string) => projects.find((project) => project.title.includes(app))?.art;
+const projectFor = (app: string) => projects.find((project) => project.title.includes(app));
+const startYear = (period: string) => period.match(/\d{4}/)?.[0];
 
 /**
- * Wide screens: the section stays in place while scrolling steps through the companies.
- * Each company has its own progress line, and a click jumps straight to it.
- * Small screens: the same markup becomes an accordion.
+ * Wide screens: the section stays in place while scrolling travels sideways along a dashed path,
+ * resting at each role. The bar at the bottom shows every company and jumps straight to it.
+ * Small screens: the path runs down the page beside the roles.
  */
 export function Experience() {
-  const track = useRef<HTMLDivElement>(null);
-  const list = useRef<HTMLOListElement>(null);
+  const root = useRef<HTMLElement>(null);
+  const trail = useRef<SVGSVGElement>(null);
+  const jump = useRef<(index: number) => void>(() => {});
   const [active, setActive] = useState(0);
-  const [pinned, setPinned] = useState(false);
-  const { scrollYProgress } = useScroll({ target: track, offset: ["start start", "end end"] });
 
   useEffect(() => {
+    const section = root.current!;
+    const part = (name: string) => section.querySelector<HTMLElement>(name)!;
+    const [view, track, line, rail] = [".path-view", ".path-track", ".path-line", ".path-rail"].map(part);
+    const stops = [...track.querySelectorAll<HTMLElement>(".stop")];
     const media = window.matchMedia(WIDE);
-    const update = () => setPinned(media.matches);
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
+    let step = 1, start = 0;
+    let moveTile = (_: number) => {};
+
+    const measure = () => {
+      if (!media.matches) {
+        [track, ...stops].forEach((el) => el.removeAttribute("style"));
+        return;
+      }
+      step = stops[1].offsetLeft - stops[0].offsetLeft;
+      const card = stops[0].querySelector<HTMLElement>(".stop-card")!;
+      const photos = stops[0].querySelector<HTMLElement>(".stop-photos")!;
+      // The tile rests in the gap between a role's photos and its card.
+      start = stops[0].offsetLeft + (photos.offsetLeft + photos.offsetWidth + card.offsetLeft) / 2;
+      const height = track.offsetHeight;
+      moveTile = drawTrail(trail.current!, track.scrollWidth, height, (x) => height / 2 - height * 0.4 * Math.sin((2 * Math.PI * (x - start)) / step));
+    };
+
+    const update = () => {
+      const box = section.getBoundingClientRect();
+      if (box.bottom < 0 || box.top > window.innerHeight) return;
+      if (!media.matches) {
+        const list = track.getBoundingClientRect();
+        line.style.setProperty("--at", clamp((window.innerHeight * 0.55 - list.top) / list.height).toFixed(4));
+        return;
+      }
+      const walked = clamp(-box.top / (box.height - view.offsetHeight)) * count;
+      const index = Math.min(count - 1, Math.floor(walked));
+      const place = index === count - 1 ? index : index + smooth(clamp((walked - index - REST) / (1 - REST)));
+      track.style.transform = `translateX(${-place * step}px)`;
+      moveTile(start + place * step);
+      rail.style.setProperty("--at", (place / (count - 1)).toFixed(4));
+      stops.forEach((stop, i) => stop.style.setProperty("--seen", (1 - Math.min(1, Math.abs(i - place) * 1.6) * 0.75).toFixed(3)));
+      setActive(Math.round(place));
+    };
+
+    jump.current = (index) => {
+      const box = section.getBoundingClientRect();
+      window.scrollTo({ top: window.scrollY + box.top + ((index + REST / 2) / count) * (box.height - view.offsetHeight) });
+    };
+    return onScroll(measure, update);
   }, []);
 
-  useMotionValueEvent(scrollYProgress, "change", (progress) => {
-    if (!pinned) return;
-    setActive(Math.min(count - 1, Math.floor(progress * count)));
-    [...(list.current?.children ?? [])].forEach((item, i) => {
-      const filled = Math.min(1, Math.max(0, progress * count - i));
-      (item as HTMLElement).style.setProperty("--filled", filled.toFixed(3));
-    });
-  });
-
-  function choose(index: number) {
-    if (!pinned || !track.current) {
-      setActive(index === active ? -1 : index);
-      return;
-    }
-    const box = track.current.getBoundingClientRect();
-    const distance = box.height - window.innerHeight;
-    window.scrollTo({ top: window.scrollY + box.top + distance * ((index + 0.5) / count) });
-  }
-
   return (
-    <section id="experience" aria-labelledby="experience-title">
-      <div className="career" ref={track} style={{ "--steps": count } as CSSProperties}>
-        <div className="career-pin">
-          <div className="wrap">
-            <Heading id="experience-title" lede="Six companies since 2017, from building screens to owning architecture.">
-              Experience
-            </Heading>
-            <ol className="career-list" ref={list}>
-              {experience.map((role, i) => (
-                <li key={role.company} data-active={active === i || undefined}>
-                  <h3>
-                    <button type="button" aria-expanded={active === i} aria-controls={`role-${i}`} onClick={() => choose(i)}>
-                      <span>{role.company}</span>
-                      <small>{role.title}</small>
-                      <time>{role.period}</time>
-                    </button>
-                  </h3>
-                  <div className={`career-panel tone-${tones[i % tones.length]}`} id={`role-${i}`}>
-                    <div className="career-inner">
-                      <p className="career-meta">{role.period}, {role.place}</p>
-                      <p className="career-lead">{role.lead}</p>
-                      <ul>{role.points.map((point) => <li key={point}>{point}</li>)}</ul>
-                      <div className="career-apps">
-                        {role.apps.map((app) => {
-                          const photo = photoFor(app);
-                          return (
-                            <span key={app}>
-                              {/* eslint-disable-next-line @next/next/no-img-element */}
-                              {photo && <img src={`projects/${photo}.webp`} alt="" width={44} height={44} loading="lazy" />}
-                              {app}
-                            </span>
-                          );
-                        })}
-                      </div>
-                      <p className="tags">{role.tech.map((item) => <span key={item}><TechIcon name={item} size={16} />{item}</span>)}</p>
-                    </div>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
+    <section id="experience" className="path" aria-labelledby="experience-title" ref={root}>
+      <div className="path-view">
+        <div className="wrap">
+          <Heading id="experience-title" art="briefcase" line="#ffc93a" lede="Six companies since 2017, from building screens to owning architecture.">Experience</Heading>
         </div>
+        <div className="path-window">
+          <ol className="path-track">
+            <Trail ref={trail} />
+            {experience.map((role, i) => (
+              <li key={role.company} className="stop">
+                <span className="stop-year" aria-hidden="true">{startYear(role.period)}</span>
+                <ul className="stop-photos" aria-label={`Apps at ${role.company}`}>
+                  {role.apps.map((app) => {
+                    const project = projectFor(app);
+                    return (
+                      <li key={app}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        {project && <img className="stop-photo" src={`projects/${project.art}.webp`} alt="" width={320} height={200} loading="lazy" />}
+                        <span><AppIcon project={project} size={26} />{app}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <article className={`stop-card tone-${tones[i % tones.length]}`}>
+                  <div className="stop-top">
+                    <h3>{role.company}</h3>
+                    <p>{role.period}, {role.place}</p>
+                  </div>
+                  <p className="stop-title">{role.title}</p>
+                  <p className="stop-lead">{role.lead}</p>
+                  <ul className="stop-points">{role.points.map((point) => <li key={point}>{point}</li>)}</ul>
+                  <p className="tags">{role.tech.map((item) => <span key={item}>{item}</span>)}</p>
+                </article>
+              </li>
+            ))}
+          </ol>
+          <div className="path-line" aria-hidden="true"><svg viewBox="-20 -16 40 34"><TrailTile /></svg></div>
+        </div>
+        <nav className="path-rail" aria-label="Jump to a role">
+          <i aria-hidden="true" />
+          {experience.map((role, i) => (
+            <button key={role.company} type="button" aria-current={active === i ? "step" : undefined} data-done={i <= active || undefined} onClick={() => jump.current(i)}>
+              <b>{startYear(role.period)}</b>{role.company}
+            </button>
+          ))}
+        </nav>
       </div>
     </section>
   );

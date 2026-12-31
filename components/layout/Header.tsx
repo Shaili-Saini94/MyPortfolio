@@ -36,8 +36,8 @@ export function Header() {
     <header className="header" data-open={open}>
       <div className="wrap header-row">
         <a className="mark" href="#home" aria-label={`${profile.name}, back to top`} onClick={() => setOpen(false)}>
-          <DevMark />
-          <span>{profile.initials}</span>
+          <DevMark light />
+          <span>{profile.name}<small>{profile.role}</small></span>
         </a>
         <nav id="site-nav" aria-label="Main">
           {navigation.map((item) => (

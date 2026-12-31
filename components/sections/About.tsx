@@ -1,13 +1,12 @@
 "use client";
 
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { useRef } from "react";
+import { useRef, type CSSProperties } from "react";
 import { about, journey, strengths } from "@/data/profile";
+import { Thing } from "@/components/art/Thing";
+import { Coder } from "@/components/ui/Coder";
 import { Heading } from "@/components/ui/Heading";
-import { Icon } from "@/components/ui/Icon";
-import { Reveal } from "@/components/ui/Reveal";
-import { TechIcon } from "@/components/ui/TechIcon";
-import { Tilt } from "@/components/ui/Tilt";
+import { TechStrip } from "@/components/ui/TechStrip";
 
 const ease = [0.2, 0.8, 0.2, 1] as const;
 const words = about.lead.split(" ");
@@ -17,6 +16,35 @@ function Word({ word, range, progress }: { word: string; range: [number, number]
   return <><motion.span style={{ opacity }}>{word}</motion.span>{" "}</>;
 }
 
+/** The road my work has taken. It is drawn as the page scrolls. */
+function Journey() {
+  const ref = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.8", "end 0.9"] });
+  const width = useTransform(scrollYProgress, [0, 1], [0, 1020]);
+  return (
+    <ol ref={ref} className="journey" aria-label="How my work has grown">
+      <svg className="journey-road" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 150C50 150 60 60 100 60S250 150 300 150 450 60 500 60 650 150 700 150 850 60 900 60 960 100 1000 100" />
+        <clipPath id="journey-done"><motion.rect y="-20" height="240" width={width} /></clipPath>
+        <path clipPath="url(#journey-done)" d="M0 150C50 150 60 60 100 60S250 150 300 150 450 60 500 60 650 150 700 150 850 60 900 60 960 100 1000 100" />
+      </svg>
+      {journey.map((step, i) => (
+        <motion.li
+          key={step.title}
+          initial={{ opacity: 0, scale: 0.6 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.6, delay: i * 0.12, ease }}
+        >
+          <span className={`journey-stop tone-${step.tone}`}><Thing name={step.art} /></span>
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+        </motion.li>
+      ))}
+    </ol>
+  );
+}
+
 export function About() {
   const ref = useRef<HTMLParagraphElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.92", "end 0.62"] });
@@ -24,9 +52,9 @@ export function About() {
   return (
     <section id="about" className="section" aria-labelledby="about-title">
       <div className="wrap">
-        <div className="about-grid">
-          <Heading id="about-title">About me</Heading>
-          <div>
+        <div className="about-room">
+          <div className="about-copy">
+            <Heading id="about-title" art="heart" line="#ff8a6b">About me</Heading>
             <p ref={ref} className="about-lead">
               {words.map((word, i) => (
                 <Word key={i} word={word} progress={scrollYProgress} range={[i / words.length, Math.min(1, (i + 4) / words.length)]} />
@@ -54,49 +82,30 @@ export function About() {
               )}
             </motion.p>
           </div>
+          <Coder />
         </div>
+        <TechStrip />
 
-        <motion.ol
-          className="journey"
-          aria-label="How my work has grown"
-          initial="hidden"
-          whileInView="shown"
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ staggerChildren: 0.28 }}
-        >
-          {journey.map((step) => (
-            <li key={step.title}>
-              <motion.span
-                className="journey-line"
-                aria-hidden="true"
-                variants={{ hidden: { scaleX: 0 }, shown: { scaleX: 1 } }}
-                transition={{ duration: 0.6, ease }}
-              />
-              <motion.span
-                className={`journey-dot tone-${step.tone}`}
-                aria-hidden="true"
-                variants={{ hidden: { scale: 0, rotate: -90 }, shown: { scale: 1, rotate: 0 } }}
-                transition={{ type: "spring", stiffness: 220, damping: 15 }}
-              >
-                <TechIcon name={step.title} icon={step.icon} size={36} />
-              </motion.span>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
-            </li>
-          ))}
-        </motion.ol>
+        <Journey />
 
-        <div className="strengths">
+        <ul className="notes">
           {strengths.map((item, i) => (
-            <Reveal key={item.title} delay={i * 0.09}>
-              <Tilt className={`strength tone-${item.tone}`}>
-                <span className="strength-icon"><Icon name={item.icon} size={26} /></span>
+            <motion.li
+              key={item.title}
+              style={{ "--n": i } as CSSProperties}
+              initial={{ opacity: 0, y: 60 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+              transition={{ duration: 0.6, delay: i * 0.09, ease }}
+            >
+              <div className={`note tone-${item.tone}`}>
+                <Thing name={item.art} />
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
-              </Tilt>
-            </Reveal>
+              </div>
+            </motion.li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

@@ -33,7 +33,7 @@ export function Preloader() {
           ))}
         </div>
         <div className="boot-foot">
-          <DevMark size={54} />
+          <DevMark />
           <div>
             <div className="boot-status">
               {steps.map((step, i) => <span key={step} style={{ "--at": `${i * 850}ms` } as CSSProperties}>{step}</span>)}

@@ -2,19 +2,19 @@ import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { Education } from "@/components/sections/Education";
 import { Experience } from "@/components/sections/Experience";
-import { Hero } from "@/components/sections/Hero";
 import { Highlights } from "@/components/sections/Highlights";
-import { Projects } from "@/components/sections/Projects";
+import { MoreProjects } from "@/components/sections/MoreProjects";
 import { Skills } from "@/components/sections/Skills";
+import { Stage } from "@/components/sections/Stage";
 
 export default function Page() {
   return (
     <main id="main">
-      <Hero />
+      <Stage />
+      <MoreProjects />
       <About />
       <Skills />
       <Experience />
-      <Projects />
       <Highlights />
       <Education />
       <Contact />

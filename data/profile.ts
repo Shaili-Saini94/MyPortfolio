@@ -1,9 +1,9 @@
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://shaili-portfolio-thetechie.vercel.app";
 
 export const profile = {
   name: "Shaili Saini",
   initials: "SS",
-  /** Tag above the name. Set to "" to hide it. */
+  /** Highlighted tag in the top corner, under the name. Set to "" to hide it. */
   availability: "Open to opportunities",
   role: "Lead Android Engineer",
   focus: "Kotlin Multiplatform, backend and AI-driven apps",
@@ -11,6 +11,8 @@ export const profile = {
     "I build secure, high-performance Android apps in Kotlin and Jetpack Compose, and lead the team that ships them. Lately I've been taking the same Kotlin further down the stack: shared code, Ktor backends and LLM tools.",
   location: "Delhi, India",
   email: "shaili.saini6@gmail.com",
+  /** Link of google/contact-form.gs, ending in /exec. While empty, the form opens the visitor's email app instead. */
+  contactEndpoint: process.env.NEXT_PUBLIC_CONTACT_ENDPOINT || "https://script.google.com/macros/s/AKfycbz8CgIeBlubu9aaRjuJJgRiK9HUtSseW6BErzZtflDpN6LYctwQrTZVpBwvpogYQAw/exec",
   linkedin: "https://linkedin.com/in/shaili-saini-developer",
   github: "https://github.com/Shaili-Saini94",
   resume: "Shaili-Saini-Resume.pdf",
@@ -18,45 +20,45 @@ export const profile = {
 };
 
 export const navigation = [
+  { id: "projects", label: "Projects" },
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
   { id: "experience", label: "Experience" },
-  { id: "projects", label: "Projects" },
   { id: "highlights", label: "Highlights" },
   { id: "education", label: "Education" },
   { id: "contact", label: "Contact" },
 ];
 
-/** The layers of the hero illustration, top to bottom. */
+/** The objects on the desk in About. `art` is a file in public/things, here and below. */
 export const layers = [
   {
     id: "interface",
+    art: "palette",
     label: "Interface",
-    tone: "coral",
     detail: "Jetpack Compose on Android, and Compose Multiplatform for the web.",
   },
   {
     id: "domain",
+    art: "gear",
     label: "Architecture",
-    tone: "lilac",
     detail: "MVVM, MVI and Clean Architecture, split into modules a team can test and own.",
   },
   {
     id: "shared",
+    art: "plug",
     label: "Shared Kotlin",
-    tone: "mint",
     detail: "Kotlin Multiplatform business logic with Coroutines, Flow and SQLDelight.",
   },
   {
     id: "backend",
+    art: "key",
     label: "Backend",
-    tone: "sky",
     detail: "REST APIs in Ktor with PostgreSQL. This is where I'm growing right now.",
   },
   {
     id: "ai",
+    art: "wand",
     label: "AI tools",
-    tone: "butter",
     detail: "Gemini and MCP tools, plus a TFLite model trained in Google Colab and imported into an app.",
   },
 ] as const;
@@ -80,34 +82,34 @@ export const about = {
 };
 
 export const journey = [
-  { icon: "smartphone", tone: "mint", title: "Android", text: "9+ years of production apps" },
-  { icon: "share", tone: "lilac", title: "Kotlin Multiplatform", text: "Shared business logic" },
-  { icon: "monitor", tone: "peach", title: "Compose Multiplatform", text: "Web experiences in Kotlin" },
-  { icon: "server", tone: "sky", title: "Ktor backend", text: "REST APIs and databases" },
-  { icon: "sparkles", tone: "butter", title: "AI and tool integration", text: "TFLite, Gemini and MCP" },
+  { art: "phone", tone: "mint", title: "Android", text: "9+ years of production apps" },
+  { art: "globe", tone: "lilac", title: "Kotlin Multiplatform", text: "Shared business logic" },
+  { art: "browser", tone: "peach", title: "Compose Multiplatform", text: "Web experiences in Kotlin" },
+  { art: "database", tone: "sky", title: "Ktor backend", text: "REST APIs and databases" },
+  { art: "chip", tone: "butter", title: "AI and tool integration", text: "TFLite, Gemini and MCP" },
 ];
 
 export const strengths = [
   {
-    icon: "users",
+    art: "people",
     tone: "mint",
     title: "Leading the team",
     text: "I lead and mentor an Android team through code reviews and architecture guidance, and manage releases with product, QA, design and backend.",
   },
   {
-    icon: "blocks",
+    art: "blocks",
     tone: "lilac",
     title: "Scalable architecture",
     text: "I design reusable components, clear interfaces and offline-ready features that keep data-heavy apps maintainable and testable.",
   },
   {
-    icon: "bug",
+    art: "rocket",
     tone: "sky",
     title: "Quality and performance",
     text: "I use unit testing, Crashlytics analysis and code optimization to improve stability and performance in production.",
   },
   {
-    icon: "sparkles",
+    art: "bulb",
     tone: "butter",
     title: "Applied AI",
     text: "I built a Gemini and MCP plugin for Android Studio, prototype LLM features, and trained a TFLite model in Google Colab for use in an app.",

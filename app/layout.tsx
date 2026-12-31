@@ -7,6 +7,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { Motion } from "@/components/layout/Motion";
 import { Preloader } from "@/components/layout/Preloader";
+import { ScrollSpeed } from "@/components/layout/ScrollSpeed";
 import { profile, siteUrl } from "@/data/profile";
 
 const title = `${profile.name}, ${profile.role}`;
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
         <a className="skip" href="#main">Skip to content</a>
         <Preloader />
+        <ScrollSpeed />
         <Motion>
           <Header />
           {children}
